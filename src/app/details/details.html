@@ -1,0 +1,49 @@
+<div class="container mt-4">
+  <a routerLink="/home" class="btn btn-outline-warning mb-3">← Back to Search</a>
+
+  @if (movieService.movie(); as movie) {
+    @if (movie.Response === 'True') {
+      <div class="row">
+        <div class="col-md-4">
+          <img
+            [src]="movie.Poster !== 'N/A' ? movie.Poster : 'https://via.placeholder.com/300x450?text=No+Poster'"
+            class="img-fluid rounded shadow"
+            [alt]="movie.Title"
+          />
+        </div>
+        <div class="col-md-8 text-white">
+          <h1>{{ movie.Title }} <span class="text-muted fs-4">({{ movie.Year }})</span></h1>
+          <p>
+            <span class="badge bg-warning text-dark me-2">{{ movie.Rated }}</span>
+            <span class="badge bg-secondary me-2">{{ movie.Runtime }}</span>
+            <span class="badge bg-secondary">{{ movie.Genre }}</span>
+          </p>
+          <p class="lead">{{ movie.Plot }}</p>
+          <hr class="border-secondary"/>
+          <p><strong>Director:</strong> {{ movie.Director }}</p>
+          <p><strong>Writers:</strong> {{ movie.Writer }}</p>
+          <p><strong>Actors:</strong> {{ movie.Actors }}</p>
+          <p><strong>Released:</strong> {{ movie.Released }}</p>
+          <p><strong>IMDb Rating:</strong> ⭐ {{ movie.imdbRating }} / 10</p>
+          @if (movie.Ratings && movie.Ratings.length > 0) {
+            <div class="mt-3">
+              <h5>Ratings</h5>
+              @for (rating of movie.Ratings; track rating.Source) {
+                <span class="badge bg-dark border border-secondary me-2 mb-2">
+                  {{ rating.Source }}: {{ rating.Value }}
+                </span>
+              }
+            </div>
+          }
+        </div>
+      </div>
+    } @else {
+      <div class="alert alert-danger">{{ movie.Error }}</div>
+    }
+  } @else {
+    <div class="text-center text-muted mt-5">
+      <div class="spinner-border text-warning" role="status"></div>
+      <p class="mt-2">Loading...</p>
+    </div>
+  }
+</div>

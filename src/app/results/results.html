@@ -1,0 +1,47 @@
+@if (movieService.movies(); as results) {
+  @if (results.Response === 'True') {
+    <div class="row g-3">
+      @for (movie of results.Search; track movie.imdbID) {
+        <div class="col-6 col-md-4 col-lg-3">
+          <a [routerLink]="['/details', movie.imdbID]" class="text-decoration-none">
+            <div class="card h-100 bg-dark text-white border-secondary movie-card">
+              <img
+                [src]="movie.Poster !== 'N/A' ? movie.Poster : 'https://via.placeholder.com/300x450?text=No+Poster'"
+                class="card-img-top"
+                [alt]="movie.Title"
+                style="height: 300px; object-fit: cover;"
+              />
+              <div class="card-body p-2">
+                <p class="card-title fw-bold mb-0 small">{{ movie.Title }}</p>
+                <p class="card-text text-muted small">{{ movie.Year }}</p>
+              </div>
+            </div>
+          </a>
+        </div>
+      }
+    </div>
+
+    <div class="d-flex justify-content-between align-items-center mt-4">
+      <button
+        class="btn btn-outline-warning"
+        (click)="onPrev()"
+        [disabled]="movieService.currentPage() <= 1"
+      >← Prev</button>
+
+      <span class="text-muted">
+        Page {{ movieService.currentPage() }} of {{ movieService.maxPages() }}
+        ({{ movieService.totalResults() }} results)
+      </span>
+
+      <button
+        class="btn btn-outline-warning"
+        (click)="onNext()"
+        [disabled]="movieService.currentPage() >= movieService.maxPages()"
+      >Next →</button>
+    </div>
+  } @else {
+    <div class="alert alert-warning mt-3">
+      🔍 Movie not found. Try a different title.
+    </div>
+  }
+}
